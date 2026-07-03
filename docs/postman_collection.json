@@ -1,0 +1,276 @@
+{
+  "info": {
+    "name": "Last Mile Delivery Tracker",
+    "description": "API collection for the Last Mile Delivery Tracker backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "orderId", "value": "" },
+    { "key": "zoneId", "value": "" },
+    { "key": "agentId", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"password\": \"secret123\",\n  \"phone\": \"9876543210\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] }
+          }
+        },
+        {
+          "name": "Login (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@lastmile.com\",\n  \"password\": \"Admin@123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "Get Me",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}"], "path": ["auth", "me"] }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{baseUrl}}/auth/logout", "host": ["{{baseUrl}}"], "path": ["auth", "logout"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Zones",
+      "item": [
+        {
+          "name": "Create Zone",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"East Zone\",\n  \"code\": \"EAST\",\n  \"description\": \"Eastern service area\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/zones", "host": ["{{baseUrl}}"], "path": ["zones"] }
+          }
+        },
+        {
+          "name": "List Zones",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/zones", "host": ["{{baseUrl}}"], "path": ["zones"] } }
+        },
+        {
+          "name": "Update Zone",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"description\": \"Updated description\"\n}" },
+            "url": { "raw": "{{baseUrl}}/zones/{{zoneId}}", "host": ["{{baseUrl}}"], "path": ["zones", "{{zoneId}}"] }
+          }
+        },
+        {
+          "name": "Delete Zone",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/zones/{{zoneId}}", "host": ["{{baseUrl}}"], "path": ["zones", "{{zoneId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Areas",
+      "item": [
+        {
+          "name": "Create Area",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Indira Nagar\",\n  \"pincode\": \"226016\",\n  \"city\": \"Lucknow\",\n  \"state\": \"Uttar Pradesh\",\n  \"zone\": \"{{zoneId}}\",\n  \"coordinates\": { \"lat\": 26.88, \"lng\": 81.00 }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/areas", "host": ["{{baseUrl}}"], "path": ["areas"] }
+          }
+        },
+        {
+          "name": "List Areas",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/areas", "host": ["{{baseUrl}}"], "path": ["areas"] } }
+        }
+      ]
+    },
+    {
+      "name": "Rate Cards",
+      "item": [
+        {
+          "name": "Create Rate Card",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderType\": \"B2C\",\n  \"zoneRelation\": \"INTRA_ZONE\",\n  \"fromZone\": null,\n  \"baseFare\": 40,\n  \"baseWeightKg\": 1,\n  \"perKgRate\": 15,\n  \"codChargeType\": \"FLAT\",\n  \"codChargeValue\": 20,\n  \"codMinCharge\": 20\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/rate-cards", "host": ["{{baseUrl}}"], "path": ["rate-cards"] }
+          }
+        },
+        {
+          "name": "List Rate Cards",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/rate-cards", "host": ["{{baseUrl}}"], "path": ["rate-cards"] } }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Get Quote",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pickupAddress\": {\n    \"fullAddress\": \"123 Main St\",\n    \"pincode\": \"226010\",\n    \"city\": \"Lucknow\",\n    \"state\": \"UP\",\n    \"contactName\": \"Jane Doe\",\n    \"contactPhone\": \"9876543210\",\n    \"coordinates\": { \"lat\": 26.8467, \"lng\": 81.0079 }\n  },\n  \"dropAddress\": {\n    \"fullAddress\": \"45 Park Rd\",\n    \"pincode\": \"226001\",\n    \"city\": \"Lucknow\",\n    \"state\": \"UP\",\n    \"contactName\": \"Recipient\",\n    \"contactPhone\": \"9876500001\",\n    \"coordinates\": { \"lat\": 26.85, \"lng\": 80.95 }\n  },\n  \"packageDetails\": { \"length\": 20, \"breadth\": 15, \"height\": 10, \"actualWeight\": 1.2 },\n  \"orderType\": \"B2C\",\n  \"paymentType\": \"COD\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/orders/quote", "host": ["{{baseUrl}}"], "path": ["orders", "quote"] }
+          }
+        },
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pickupAddress\": {\n    \"fullAddress\": \"123 Main St\",\n    \"pincode\": \"226010\",\n    \"city\": \"Lucknow\",\n    \"state\": \"UP\",\n    \"contactName\": \"Jane Doe\",\n    \"contactPhone\": \"9876543210\",\n    \"coordinates\": { \"lat\": 26.8467, \"lng\": 81.0079 }\n  },\n  \"dropAddress\": {\n    \"fullAddress\": \"45 Park Rd\",\n    \"pincode\": \"226001\",\n    \"city\": \"Lucknow\",\n    \"state\": \"UP\",\n    \"contactName\": \"Recipient\",\n    \"contactPhone\": \"9876500001\",\n    \"coordinates\": { \"lat\": 26.85, \"lng\": 80.95 }\n  },\n  \"packageDetails\": { \"length\": 20, \"breadth\": 15, \"height\": 10, \"actualWeight\": 1.2 },\n  \"orderType\": \"B2C\",\n  \"paymentType\": \"COD\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/orders", "host": ["{{baseUrl}}"], "path": ["orders"] }
+          }
+        },
+        {
+          "name": "List Orders",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/orders", "host": ["{{baseUrl}}"], "path": ["orders"] } }
+        },
+        {
+          "name": "Get Order Tracking",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/orders/{{orderId}}/tracking", "host": ["{{baseUrl}}"], "path": ["orders", "{{orderId}}", "tracking"] }
+          }
+        },
+        {
+          "name": "Confirm Order",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{baseUrl}}/orders/{{orderId}}/confirm", "host": ["{{baseUrl}}"], "path": ["orders", "{{orderId}}", "confirm"] }
+          }
+        },
+        {
+          "name": "Update Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"PICKED_UP\",\n  \"notes\": \"Picked up from sender\"\n}" },
+            "url": { "raw": "{{baseUrl}}/orders/{{orderId}}/status", "host": ["{{baseUrl}}"], "path": ["orders", "{{orderId}}", "status"] }
+          }
+        },
+        {
+          "name": "Reschedule",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"newDate\": \"2026-07-10\"\n}" },
+            "url": { "raw": "{{baseUrl}}/orders/{{orderId}}/reschedule", "host": ["{{baseUrl}}"], "path": ["orders", "{{orderId}}", "reschedule"] }
+          }
+        },
+        {
+          "name": "Assign Agent",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"agentId\": \"{{agentId}}\"\n}" },
+            "url": { "raw": "{{baseUrl}}/orders/{{orderId}}/assign-agent", "host": ["{{baseUrl}}"], "path": ["orders", "{{orderId}}", "assign-agent"] }
+          }
+        },
+        {
+          "name": "Auto Assign Agent",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"strategy\": \"ZONE\"\n}" },
+            "url": { "raw": "{{baseUrl}}/orders/{{orderId}}/auto-assign", "host": ["{{baseUrl}}"], "path": ["orders", "{{orderId}}", "auto-assign"] }
+          }
+        },
+        {
+          "name": "Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/orders/dashboard/stats", "host": ["{{baseUrl}}"], "path": ["orders", "dashboard", "stats"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agents",
+      "item": [
+        {
+          "name": "List Agents",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/agents", "host": ["{{baseUrl}}"], "path": ["agents"] } }
+        },
+        {
+          "name": "My Assigned Orders",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/agents/orders", "host": ["{{baseUrl}}"], "path": ["agents", "orders"] } }
+        },
+        {
+          "name": "Update Availability",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"isAvailable\": true\n}" },
+            "url": { "raw": "{{baseUrl}}/agents/availability", "host": ["{{baseUrl}}"], "path": ["agents", "availability"] }
+          }
+        },
+        {
+          "name": "Update Location",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"lat\": 26.85,\n  \"lng\": 81.00\n}" },
+            "url": { "raw": "{{baseUrl}}/agents/location", "host": ["{{baseUrl}}"], "path": ["agents", "location"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "List Customers",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/admin/customers", "host": ["{{baseUrl}}"], "path": ["admin", "customers"] } }
+        },
+        {
+          "name": "List Users",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/admin/users", "host": ["{{baseUrl}}"], "path": ["admin", "users"] } }
+        }
+      ]
+    }
+  ]
+}
